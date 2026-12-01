@@ -1,0 +1,61 @@
+{
+    "milestone": "Lab 8 Task 6 - project data pipeline + trained baseline + metrics",
+    "dataset": "UCI Adult (OpenML 'adult' version 2), target income, positive class '>50K'",
+    "pipeline": "lab08/project_milestone/data_pipeline (snapshot of lab04/src)",
+    "pipeline_snapshot_identical_to_lab04": true,
+    "model": "sklearn Pipeline: ColumnTransformer(impute, quantile clip, StandardScaler, OneHotEncoder) + LogisticRegression(max_iter=1000)",
+    "features": {
+        "numeric": [
+            "age",
+            "fnlwgt",
+            "education-num",
+            "capital-gain",
+            "capital-loss",
+            "hours-per-week"
+        ],
+        "categorical": [
+            "workclass",
+            "education",
+            "marital-status",
+            "occupation",
+            "relationship",
+            "race",
+            "sex",
+            "native-country"
+        ]
+    },
+    "split": {
+        "strategy": "stratified",
+        "test_size": 0.3,
+        "random_state": 42,
+        "training_rows_after_dedup": 34165,
+        "test_rows": 14653,
+        "training_duplicates_removed": 24
+    },
+    "test_metrics": {
+        "accuracy": 0.8539548215382515,
+        "f1_positive": 0.6601016518424396,
+        "precision_positive": 0.7448028673835125,
+        "recall_positive": 0.5926982316029663,
+        "balanced_accuracy": 0.7644122718075834,
+        "roc_auc": 0.9058030496465043,
+        "confusion_matrix": {
+            "tn": 10435,
+            "fp": 712,
+            "fn": 1428,
+            "tp": 2078
+        }
+    },
+    "lab04_reported_baseline_accuracy": 0.8539548215382515,
+    "matches_lab04_result": true,
+    "model_file": "lab08/project_milestone/baseline_model/baseline_model.joblib",
+    "model_file_size_bytes": 9831,
+    "reload_reproduces_predictions": true,
+    "training_time_seconds": 0.6510770999884699,
+    "inference_latency_ms_single_record_median": 10.504849997232668,
+    "environment": {
+        "python": "3.11.8",
+        "scikit_learn": "1.5.0",
+        "platform": "Windows-10-10.0.26200-SP0"
+    }
+}

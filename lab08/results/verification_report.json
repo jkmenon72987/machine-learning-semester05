@@ -1,0 +1,262 @@
+[
+    {
+        "check": "exists results/manual_quantization_results.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/manual_quantization_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/dynamic_quantization_results.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/static_quantization_results.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/calibration_indices.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/onnx_validation.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/final_comparison.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/final_comparison.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/supplementary_variants.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/deployment_recommendations.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists exports/baseline.onnx",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists project_milestone/metrics.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists project_milestone/baseline_model/baseline_model.joblib",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists project_milestone/data_pipeline/MANIFEST.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists report.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists README.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "plot opens manual_quantization_error_vs_bits.png",
+        "passed": true,
+        "detail": "(630, 1650, 4)"
+    },
+    {
+        "check": "plot opens accuracy_vs_latency.png",
+        "passed": true,
+        "detail": "(750, 1950, 4)"
+    },
+    {
+        "check": "plot opens accuracy_vs_size.png",
+        "passed": true,
+        "detail": "(750, 1200, 4)"
+    },
+    {
+        "check": "Task 1: 3 bit widths x 2 granularities",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 1: MSE grows as bits shrink",
+        "passed": true,
+        "detail": "[0.0039890827611088, 0.0003975103027187, 1.189786985378305e-06]"
+    },
+    {
+        "check": "Task 1: INT8 matches torch.quantize_per_tensor",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 2: backend recorded",
+        "passed": true,
+        "detail": "fbgemm"
+    },
+    {
+        "check": "Task 2: Linear layers are dynamic INT8",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 2: Conv2d limitation documented",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 3: exactly 500 calibration images from training set",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 3: static model is INT8",
+        "passed": true,
+        "detail": "3 quantized ConvReLU2d layers"
+    },
+    {
+        "check": "Task 3: saved INT8 model reloads identically",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 4: ONNX loads, checker passes, max diff <= 1e-4 (live)",
+        "passed": true,
+        "detail": "3.815e-06"
+    },
+    {
+        "check": "Task 4: ONNX Runtime latency recorded",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 5: seven variants, all measured",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 5: no missing accuracy/latency/size",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 5: four deployment platforms",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 6: metrics reproduce Lab 4 result",
+        "passed": true,
+        "detail": "0.8539548215382515"
+    },
+    {
+        "check": "Task 6: pipeline snapshot identical to lab04",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Task 6: saved model reload reproduces predictions",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Student information",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Introduction",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Experimental environment",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Dataset and preprocessing",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Manual quantization",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Dynamic quantization",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Static quantization",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: ONNX export",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Seven-variant comparison",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Accuracy versus latency",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Accuracy versus size",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Deployment recommendations",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Individual project milestone",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Limitations",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report section: Conclusion",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Labs 4, 6, 7 unchanged (git status clean)",
+        "passed": true,
+        "detail": "clean"
+    }
+]

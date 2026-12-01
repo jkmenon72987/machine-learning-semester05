@@ -1,0 +1,66 @@
+{
+    "description": "Snapshot of the Lab 4 data pipeline (unchanged copies).",
+    "canonical_location": "lab04/src (run: python lab04/src/run_pipeline.py)",
+    "files": [
+        {
+            "file": "config.yaml",
+            "original": "lab04/config.yaml",
+            "sha256": "299c4e330b2749e03eaf9a11078e34cc0095e03638b026f8578d306a1bd6a321",
+            "identical_to_original": true
+        },
+        {
+            "file": "data_card.md",
+            "original": "lab04/data_card.md",
+            "sha256": "a7bb6615aa571cf0f4bbddfb419f8ff65709f359db368e6e8c0b03e021dff87d",
+            "identical_to_original": true
+        },
+        {
+            "file": "data_ingestion.py",
+            "original": "lab04/src/data_ingestion.py",
+            "sha256": "1963b5a1323507b9bf07572908fdd32ea44a87448585439d2c011d8388f5ae81",
+            "identical_to_original": true
+        },
+        {
+            "file": "feature_audit.py",
+            "original": "lab04/src/feature_audit.py",
+            "sha256": "19313d7413a1be48cba35795878bd05d600e28e55da1cad0b988f6eeb0d48845",
+            "identical_to_original": true
+        },
+        {
+            "file": "label_quality_audit.py",
+            "original": "lab04/src/label_quality_audit.py",
+            "sha256": "31663cb1638e55a90149a74552c4e8241b1e7f6efa25d7fa4fb050cebf62a0df",
+            "identical_to_original": true
+        },
+        {
+            "file": "preprocessing.py",
+            "original": "lab04/src/preprocessing.py",
+            "sha256": "2092d4a306983328b286521719c01bef6002d16db3137e348ba6b251c044564a",
+            "identical_to_original": true
+        },
+        {
+            "file": "quantile_clipper.py",
+            "original": "lab04/src/quantile_clipper.py",
+            "sha256": "02982f427bdea7e8de8660c974fd538bc7c0f1dce1f590bcb05547201661415b",
+            "identical_to_original": true
+        },
+        {
+            "file": "run_pipeline.py",
+            "original": "lab04/src/run_pipeline.py",
+            "sha256": "602a5a44b810e891403eeea4e7c4d9efc5faa637b88caa9c9656ad9c17e027cd",
+            "identical_to_original": true
+        },
+        {
+            "file": "train_evaluate.py",
+            "original": "lab04/src/train_evaluate.py",
+            "sha256": "9835e9da555be7db04c5f7d6c1800d0d0c11327cb9c1eca0b67948b58a22344c",
+            "identical_to_original": true
+        },
+        {
+            "file": "validation.py",
+            "original": "lab04/src/validation.py",
+            "sha256": "b1856ff1a4c707b86972782d769fdfc09d8117d6d32e15bbf68900f9962c795d",
+            "identical_to_original": true
+        }
+    ]
+}

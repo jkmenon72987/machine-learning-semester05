@@ -1,0 +1,74 @@
+{
+    "task": "Task 4 - ONNX export and validation",
+    "environment": {
+        "python": "3.11.8",
+        "torch": "2.3.1+cpu",
+        "platform": "Windows-10-10.0.26200-SP0",
+        "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+        "cuda_available": false,
+        "supported_quantized_engines": [
+            "none",
+            "onednn",
+            "x86",
+            "fbgemm"
+        ],
+        "onnx": "1.16.1",
+        "onnxruntime": "1.18.0",
+        "ort_providers": [
+            "CPUExecutionProvider"
+        ]
+    },
+    "model": "OversizedCNN",
+    "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+    "onnx_file": "lab08/exports/baseline.onnx",
+    "onnx_file_size_bytes": 4063526,
+    "onnx_file_size_mb": 3.8752803802490234,
+    "opset": 17,
+    "ir_version": 8,
+    "graph_nodes": [
+        "Conv",
+        "Relu",
+        "MaxPool",
+        "Conv",
+        "Relu",
+        "MaxPool",
+        "Conv",
+        "Relu",
+        "MatMul",
+        "MatMul",
+        "Flatten",
+        "Gemm",
+        "Relu",
+        "Gemm"
+    ],
+    "export_issue": "torch.onnx.export failed on AdaptiveAvgPool2d((4,4)) with a 7x7 input ('output size that are not factor of input size'). features.8 was replaced, for export only, by an exact constant-matrix average pooling (P @ X @ P^T). Weights unchanged; input spatial size fixed at 28x28, batch is dynamic.",
+    "pytorch_pooling_rewrite_max_abs_difference": 1.9073486328125e-06,
+    "reference_for_comparison": "original unmodified OversizedCNN (AdaptiveAvgPool2d)",
+    "checker_passed": true,
+    "verification_inputs": "64 real Fashion-MNIST test images (+ batch of 1)",
+    "tolerance": 0.0001,
+    "max_abs_difference": 3.814697265625e-06,
+    "max_abs_difference_batch1": 1.430511474609375e-06,
+    "mean_abs_difference": 5.918089414080896e-07,
+    "argmax_agreement": 1.0,
+    "numerical_verification_passed": true,
+    "onnxruntime_test_accuracy": 0.906,
+    "onnxruntime_latency": {
+        "latency_ms_batch1_median": 0.7176499930210412,
+        "latency_ms_batch1_mean": 0.7748870001523755,
+        "latency_ms_batch1_p95": 1.0491150154848572,
+        "latency_ms_per_image_batch256": 0.47623515627037705,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    },
+    "pytorch_fp32_latency_same_procedure": {
+        "latency_ms_batch1_median": 1.7766499950084835,
+        "latency_ms_batch1_mean": 1.939531000534771,
+        "latency_ms_batch1_p95": 2.6390499813714996,
+        "latency_ms_per_image_batch256": 1.061412890635438,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    }
+}

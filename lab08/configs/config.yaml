@@ -1,0 +1,33 @@
+# Lab 8: Quantization and Export - shared configuration.
+# All paths are relative to the project root.
+
+seed: 42
+
+data:
+  root: "data"                 # existing Fashion-MNIST copy (not downloaded again)
+  normalize_mean: 0.2860       # same preprocessing as Lab 7
+  normalize_std: 0.3530
+  train_val_split: [55000, 5000]   # reproduces the Lab 7 split (seed 42)
+  eval_batch_size: 256
+
+checkpoints:
+  baseline: "lab07/checkpoints/teacher_baseline.pth"       # OversizedCNN
+  pruned: "lab07/checkpoints/global_pruning_95.pth"        # OversizedCNN, 95% global sparsity
+  distilled: "lab07/checkpoints/student_distilled.pth"     # StudentCNN (KD)
+
+quantization:
+  backend: "fbgemm"            # x86 (Intel/AMD) backend, as required by the lab manual
+  calibration_images: 500      # Task 3: random training images
+  manual_tensor: "features.3.weight"   # Task 1: second conv layer of the baseline
+  bit_widths: [8, 4, 2]
+
+benchmark:
+  num_threads: 1               # single thread -> stable, edge-like latency numbers
+  warmup_iterations: 20
+  timed_iterations: 200
+  throughput_batch_size: 256
+
+onnx:
+  opset: 17
+  tolerance: 1.0e-4
+  verification_batch_size: 64

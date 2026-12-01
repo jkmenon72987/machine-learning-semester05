@@ -1,0 +1,140 @@
+{
+    "task": "Task 3 - post-training static quantization",
+    "backend": "fbgemm",
+    "environment": {
+        "python": "3.11.8",
+        "torch": "2.3.1+cpu",
+        "platform": "Windows-10-10.0.26200-SP0",
+        "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+        "cuda_available": false,
+        "supported_quantized_engines": [
+            "none",
+            "onednn",
+            "x86",
+            "fbgemm"
+        ]
+    },
+    "model": "OversizedCNN",
+    "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+    "parameters": 1015114,
+    "workflow": [
+        "QuantStub/DeQuantStub wrapper (weights unchanged)",
+        "fuse Conv+ReLU x3, Linear+ReLU x1",
+        "qconfig = get_default_qconfig('fbgemm')",
+        "prepare (insert observers)",
+        "calibrate on 500 random training images",
+        "convert to INT8 modules"
+    ],
+    "qconfig": {
+        "activation_observer": "HistogramObserver",
+        "weight_observer": "PerChannelMinMaxObserver",
+        "activation_dtype": "torch.quint8",
+        "weight_dtype": "torch.qint8",
+        "weight_qscheme": "torch.per_channel_symmetric",
+        "activation_qscheme": "torch.per_tensor_affine"
+    },
+    "calibration": {
+        "num_images": 500,
+        "source": "training set",
+        "selection": "torch.randperm with seed 42 over the 55k training split",
+        "batch_size": 100,
+        "class_counts": [
+            57,
+            49,
+            39,
+            49,
+            36,
+            69,
+            44,
+            56,
+            50,
+            51
+        ]
+    },
+    "quantized_layers": {
+        "quant": "torch.ao.nn.quantized.modules.Quantize",
+        "model.features.0": "torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d",
+        "model.features.1": "torch.nn.modules.linear.Identity",
+        "model.features.2": "torch.nn.modules.pooling.MaxPool2d",
+        "model.features.3": "torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d",
+        "model.features.4": "torch.nn.modules.linear.Identity",
+        "model.features.5": "torch.nn.modules.pooling.MaxPool2d",
+        "model.features.6": "torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d",
+        "model.features.7": "torch.nn.modules.linear.Identity",
+        "model.features.8": "torch.nn.modules.pooling.AdaptiveAvgPool2d",
+        "model.classifier.0": "torch.nn.modules.flatten.Flatten",
+        "model.classifier.1._packed_params": "torch.ao.nn.quantized.modules.linear.LinearPackedParams",
+        "model.classifier.2": "torch.nn.modules.linear.Identity",
+        "model.classifier.3._packed_params": "torch.ao.nn.quantized.modules.linear.LinearPackedParams",
+        "dequant": "torch.ao.nn.quantized.modules.DeQuantize"
+    },
+    "fp32": {
+        "test_accuracy": 0.906,
+        "model_file": {
+            "path": "lab08/checkpoints/baseline_fp32.pth",
+            "size_bytes": 4064588,
+            "size_mb": 3.876293182373047,
+            "compressed_size_mb": 3.5939693450927734
+        },
+        "latency_ms_batch1_median": 1.892200016300194,
+        "latency_ms_batch1_mean": 2.0304020011099055,
+        "latency_ms_batch1_p95": 2.6746549978270187,
+        "latency_ms_per_image_batch256": 1.109864453155751,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    },
+    "static_int8": {
+        "test_accuracy": 0.9077,
+        "model_file": {
+            "path": "lab08/checkpoints/baseline_static_int8.pth",
+            "size_bytes": 1038922,
+            "size_mb": 0.9907932281494141,
+            "compressed_size_mb": 0.9022607803344727
+        },
+        "latency_ms_batch1_median": 1.6579000075580552,
+        "latency_ms_batch1_mean": 1.7562910006381571,
+        "latency_ms_batch1_p95": 2.4912000066251476,
+        "latency_ms_per_image_batch256": 0.56721289070083,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    },
+    "comparison": {
+        "accuracy_change_pp": 0.16999999999999238,
+        "size_reduction_percent": 74.43967260642408,
+        "compression_ratio": 3.91231295515929,
+        "batch1_speedup": 1.141323365506972,
+        "batch256_speedup": 1.9566982192249514,
+        "top1_prediction_agreement_256_images": 0.9921875,
+        "max_abs_logit_difference_256_images": 0.3014249801635742,
+        "saved_state_dict_reload_identical": true
+    },
+    "calibration_ablation": [
+        {
+            "calibration_data": "500 random training images (used)",
+            "test_accuracy": 0.9077,
+            "accuracy_change_vs_fp32_pp": 0.16999999999999238
+        },
+        {
+            "calibration_data": "500 training images of one class (T-shirt/top)",
+            "test_accuracy": 0.9068,
+            "accuracy_change_vs_fp32_pp": 0.08000000000000229
+        },
+        {
+            "calibration_data": "500 Gaussian-noise images",
+            "test_accuracy": 0.9068,
+            "accuracy_change_vs_fp32_pp": 0.08000000000000229
+        },
+        {
+            "calibration_data": "same 500 images, un-normalized pixels (preprocessing mismatch)",
+            "test_accuracy": 0.5686,
+            "accuracy_change_vs_fp32_pp": -33.74
+        },
+        {
+            "calibration_data": "500 blank images (all background)",
+            "test_accuracy": 0.8361,
+            "accuracy_change_vs_fp32_pp": -6.990000000000007
+        }
+    ]
+}

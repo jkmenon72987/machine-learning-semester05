@@ -1,0 +1,84 @@
+{
+    "task": "Task 2 - post-training dynamic quantization",
+    "backend": "fbgemm",
+    "environment": {
+        "python": "3.11.8",
+        "torch": "2.3.1+cpu",
+        "platform": "Windows-10-10.0.26200-SP0",
+        "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+        "cuda_available": false,
+        "supported_quantized_engines": [
+            "none",
+            "onednn",
+            "x86",
+            "fbgemm"
+        ]
+    },
+    "model": "OversizedCNN",
+    "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+    "quantized_module_types_requested": [
+        "torch.nn.Linear"
+    ],
+    "dtype": "torch.qint8 weights, activations quantized dynamically per batch",
+    "layer_types_after_quantization": {
+        "features.0": "torch.nn.modules.conv.Conv2d",
+        "features.1": "torch.nn.modules.activation.ReLU",
+        "features.2": "torch.nn.modules.pooling.MaxPool2d",
+        "features.3": "torch.nn.modules.conv.Conv2d",
+        "features.4": "torch.nn.modules.activation.ReLU",
+        "features.5": "torch.nn.modules.pooling.MaxPool2d",
+        "features.6": "torch.nn.modules.conv.Conv2d",
+        "features.7": "torch.nn.modules.activation.ReLU",
+        "features.8": "torch.nn.modules.pooling.AdaptiveAvgPool2d",
+        "classifier.0": "torch.nn.modules.flatten.Flatten",
+        "classifier.1": "torch.ao.nn.quantized.dynamic.modules.linear.Linear",
+        "classifier.2": "torch.nn.modules.activation.ReLU",
+        "classifier.3": "torch.ao.nn.quantized.dynamic.modules.linear.Linear"
+    },
+    "conv2d_converted_when_requested": false,
+    "limitation": "PyTorch eager dynamic quantization has no dynamic Conv2d kernels; the three Conv2d layers remain FP32. Only the two nn.Linear layers are INT8. Because 922,442 of 1,015,114 parameters (90.9%) are in Linear layers, the file still shrinks substantially, but convolution compute is unchanged.",
+    "parameters_total": 1015114,
+    "parameters_in_linear_layers_int8": 922442,
+    "parameters_in_conv_layers_fp32": 92672,
+    "fp32": {
+        "test_accuracy": 0.906,
+        "model_file": {
+            "path": "lab08/checkpoints/baseline_fp32.pth",
+            "size_bytes": 4064588,
+            "size_mb": 3.876293182373047,
+            "compressed_size_mb": 3.5939693450927734
+        },
+        "latency_ms_batch1_median": 1.7780000052880496,
+        "latency_ms_batch1_mean": 1.881166000093799,
+        "latency_ms_batch1_p95": 2.346145002229604,
+        "latency_ms_per_image_batch256": 1.0802453125506872,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    },
+    "dynamic_int8": {
+        "test_accuracy": 0.9063,
+        "model_file": {
+            "path": "lab08/checkpoints/baseline_dynamic_int8.pth",
+            "size_bytes": 1300200,
+            "size_mb": 1.2399673461914062,
+            "compressed_size_mb": 0.9426431655883789
+        },
+        "latency_ms_batch1_median": 1.7212499806191772,
+        "latency_ms_batch1_mean": 1.9024125013675075,
+        "latency_ms_batch1_p95": 2.578355015430134,
+        "latency_ms_per_image_batch256": 1.0583601562075273,
+        "threads": 1,
+        "warmup_iterations": 20,
+        "timed_iterations": 200
+    },
+    "comparison": {
+        "accuracy_change_pp": 0.029999999999996696,
+        "size_reduction_percent": 68.01151801855441,
+        "compression_ratio": 3.126125211505922,
+        "batch1_speedup": 1.032970239830276,
+        "batch256_speedup": 1.0206783638015835,
+        "max_abs_logit_difference_256_images": 0.12998628616333008,
+        "top1_prediction_agreement_256_images": 1.0
+    }
+}
